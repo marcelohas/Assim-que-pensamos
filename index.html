@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mapa interativo das discussões sobre É assim que pensamos, de Stanislas Dehaene.">
+  <title>É assim que pensamos — mapa das conversas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="nav wrap" aria-label="Navegação principal">
+      <a class="brand" href="#topo">MAPA DE LEITURA</a>
+      <a class="nav-link" href="#metodo">Sobre o recorte</a>
+    </nav>
+    <div class="hero-content wrap" id="topo">
+      <p class="eyebrow">4 encontros · 4h21 de conversa</p>
+      <h1>É assim que<br><em>pensamos?</em></h1>
+      <p class="hero-copy">Um mapa das ideias que permaneceram na conversa — os assuntos debatidos por mais de sete minutos nos encontros sobre o livro de Stanislas Dehaene.</p>
+      <a class="scroll-cue" href="#explorar">Explorar os assuntos <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="orb orb-one"></div><div class="orb orb-two"></div>
+  </header>
+
+  <main>
+    <section class="explore wrap" id="explorar">
+      <div class="section-heading">
+        <div><p class="eyebrow dark">Índice temático</p><h2>O que ocupou<br>mais espaço?</h2></div>
+        <p>Busque uma ideia ou combine os filtros. Os resultados mostram onde o assunto aparece e quanto tempo aproximadamente permaneceu em discussão.</p>
+      </div>
+
+      <div class="controls" role="search">
+        <label class="search-box"><span aria-hidden="true">⌕</span><span class="sr-only">Buscar assunto</span><input id="search" type="search" placeholder="Busque: sonho, memória, animais…" autocomplete="off"></label>
+        <select id="video-filter" aria-label="Filtrar por encontro">
+          <option value="all">Todos os encontros</option>
+          <option value="05/02">05 de fevereiro</option><option value="26/02">26 de fevereiro</option>
+          <option value="19/03">19 de março</option><option value="02/04">02 de abril</option>
+        </select>
+        <button id="duration-filter" class="filter-button" type="button" aria-pressed="false">15+ minutos</button>
+      </div>
+
+      <div class="result-line"><p id="result-count" aria-live="polite"></p><button id="clear" type="button">Limpar filtros</button></div>
+      <div id="topic-grid" class="topic-grid"></div>
+      <div id="empty-state" class="empty-state" hidden><span>∅</span><h3>Nenhum assunto encontrado</h3><p>Tente outra palavra ou limpe os filtros.</p></div>
+    </section>
+
+    <section class="insight-band">
+      <div class="wrap insight-grid">
+        <p class="quote-mark">“</p>
+        <blockquote>A consciência não é uma coisa: é um processo que seleciona, amplifica e propaga pensamentos relevantes.</blockquote>
+        <p class="insight-note">Ideia recorrente nos quatro encontros</p>
+      </div>
+    </section>
+
+    <section class="timeline wrap" id="encontros">
+      <div class="section-heading compact"><div><p class="eyebrow dark">Percurso</p><h2>Quatro encontros,<br>uma investigação</h2></div><p>Da apresentação do problema às profundezas do inconsciente, a conversa avança por camadas.</p></div>
+      <div id="meeting-list" class="meeting-list"></div>
+    </section>
+
+    <section class="method" id="metodo">
+      <div class="wrap method-grid">
+        <h2>Como este mapa<br>foi construído</h2>
+        <div><p>As quatro transcrições foram organizadas pelos registros de tempo. Temas contínuos ou retomados em sequência foram agrupados; entraram no mapa apenas os blocos com duração estimada superior a sete minutos.</p><p class="fine-print">As durações são aproximações editoriais, pois conversas ao vivo alternam perguntas, exemplos e digressões. O mapa privilegia relevância e recorrência, não uma cronometragem palavra por palavra.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="topic-dialog" aria-labelledby="dialog-title"><button class="dialog-close" type="button" aria-label="Fechar">×</button><div id="dialog-content"></div></dialog>
+  <footer><div class="wrap"><span>É assim que pensamos</span><span>Mapa de leitura · 2025</span></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
